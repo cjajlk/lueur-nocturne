@@ -1,6 +1,17 @@
-# Lueur Nocturne — V0.7
+# Lueur Nocturne — V0.9
 
-Jeu solo web, sans dépendance à installer. Ouvrir `LANCER.bat` ou `dist/index.html`. Pour un serveur local : `node server.cjs`, puis http://localhost:4173.
+Jeu solo d’exploration et de survie sur PC, tablette et mobile. Récolte les lueurs, grandis et rallume les trois sanctuaires.
+
+- [Jouer à Lueur Nocturne](https://cjajlk.github.io/lueur-nocturne/)
+- [Ouvrir CJAJLK Games](https://cjajlk.github.io/cjajlkGames-V2-test/v2/)
+
+En local, ouvrir `LANCER.bat` ou `dist/index.html`. Pour servir les fichiers en HTTP avec Node.js : `node server.cjs`, puis ouvrir `http://localhost:4173`. La progression et les monnaies de test locales sont distinctes de celles de la version en ligne.
+
+## Destinations et événements
+
+- **Ciel nocturne** et **Forêt des Lueurs** sont les destinations permanentes.
+- **Noël des Lueurs** : arène saisonnière. L’édition 2026 est ouverte du 1er au 31 décembre, heure de Paris. Les **Fragments de Noël** permettent de débloquer **Niva** (40 fragments) et **Solstice** (80 fragments). Une fois acquis, les deux esprits restent jouables hors saison.
+- Les effets de pluie, de brume, des gardiens et des courants ont été retravaillés pour distinguer les ambiances.
 
 ## Expédition
 
@@ -22,17 +33,21 @@ PC : souris, ZQSD/WASD/flèches, Espace pour le pouvoir, Échap pour la pause. M
 
 Les petits fragments sont traversables. Les gros cristaux solides sont espacés et éloignés des bordures ; le déplacement glisse le long des surfaces.
 
-## Éclats nocturnes et sauvegarde
+## Profil CJAJLK Games et monnaies
 
-La monnaie du jeu est l’**Éclat nocturne**, totalement indépendante du Hub. Un Éclat toutes les dix minutes de déplacement actif ; pause et immobilité ne rapportent rien. Les bots ne génèrent aucune monnaie pour le joueur. Prix des traînées et seuils de déblocage inchangés. Aucun paiement réel ni conversion avec les CJ universels.
+Le jeu reprend le **pseudo du Hub**. En ligne, le moteur commun accorde **1 CJ universel par tranche de 10 minutes de déplacement actif**. Le temps est visible dans **Profil → Mes aventures** sur le Hub. L’immobilité, la pause et un onglet masqué ou hors focus ne comptent pas. Deux onglets ne cumulent pas le même temps. Les CJ restent dans le Hub et ne servent pas à acheter dans Lueur Nocturne.
 
-La sauvegarde utilise toujours `lueur-nocturne-v1`. Le champ historique `cj` est migré vers `shards` et conservé en miroir pour la compatibilité ; il n’a jamais été connecté au Hub. Soldes, achats, créatures, défis et temps actif sont préservés. Aucun effacement de sauvegarde n’est nécessaire. Le défi de victoire rapide passe de quatre à douze minutes afin de rester réalisable ; son accomplissement historique est conservé.
+### Éclats nocturnes et sauvegarde
+
+L’**Éclat nocturne** est la monnaie principale du jeu, indépendante du Hub et des Fragments de Noël. Un Éclat toutes les dix minutes de déplacement actif ; pause et immobilité ne rapportent rien. Les bots ne génèrent aucune monnaie pour le joueur. Prix des traînées et seuils de déblocage inchangés. Aucun paiement réel ni conversion avec les CJ universels.
+
+La sauvegarde utilise toujours `lueur-nocturne-v1`. L’ancien champ local `cj` est migré vers `shards` et conservé pour la compatibilité. Il désigne des Éclats locaux, pas des CJ universels ; aucun ancien solde n’est converti en CJ du Hub. Soldes, achats, créatures, défis et temps actif sont préservés. Aucun effacement de sauvegarde n’est nécessaire. Le défi de victoire rapide passe de quatre à douze minutes afin de rester réalisable ; son accomplissement historique est conservé.
 
 ## Tests
 
 Exécuter `node tests.cjs`, `node combat-tests.cjs`, `node gameplay-tests.cjs`, `node rendering-tests.cjs` et `node display-tests.cjs`.
 
-Les simulations testent aussi une population sur quinze minutes et une expédition entière avec récolte contrôlée. Elles ne remplacent pas des parties humaines ni la validation finale Android physique par CJ. Voir `V04_REPORT.md` pour les résultats et limites.
+Les simulations testent aussi une population sur quinze minutes et une expédition entière avec récolte contrôlée. Les contrôles navigateur portent notamment sur le pseudo, le crédit CJ, « Mes aventures », le calendrier de Noël et les trois destinations. Elles ne remplacent pas des parties humaines ni la validation finale Android physique par CJ. Voir `V04_REPORT.md` pour les résultats et limites.
 
 ## IA V0.6
 
